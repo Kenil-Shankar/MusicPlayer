@@ -1,0 +1,385 @@
+.login-page{
+  min-height:100vh;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  padding:22px;
+
+  overflow:hidden;
+
+  position:relative;
+
+  background:
+    radial-gradient(
+      circle at top left,
+      rgba(124,58,237,0.16),
+      transparent 24%
+    ),
+    radial-gradient(
+      circle at bottom right,
+      rgba(255,46,166,0.14),
+      transparent 24%
+    ),
+    linear-gradient(
+      180deg,
+      #040816,
+      #091120,
+      #0a1020
+    );
+
+  contain:layout paint;
+}
+
+/* =========================
+   GLOW BLOBS
+========================= */
+
+.login-page::before,
+.login-page::after{
+  content:"";
+
+  position:absolute;
+
+  width:140px;
+  height:140px;
+
+  border-radius:50%;
+
+  filter:blur(24px);
+
+  opacity:0.22;
+
+  z-index:0;
+
+  pointer-events:none;
+}
+
+.login-page::before{
+  top:-60px;
+  left:-60px;
+
+  background:
+    rgba(124,58,237,0.24);
+}
+
+.login-page::after{
+  bottom:-60px;
+  right:-60px;
+
+  background:
+    rgba(255,46,166,0.18);
+}
+
+/* =========================
+   BOX
+========================= */
+
+.login-box{
+  position:relative;
+  z-index:1;
+
+  width:100%;
+  max-width:410px;
+
+  padding:30px;
+
+  border-radius:26px;
+
+  background:
+    rgba(255,255,255,0.06);
+
+  backdrop-filter:blur(5px);
+  -webkit-backdrop-filter:blur(5px);
+
+  border:
+    1px solid rgba(255,255,255,0.06);
+
+  box-shadow:
+    0 4px 14px rgba(0,0,0,0.16);
+
+  display:flex;
+  flex-direction:column;
+
+  gap:16px;
+
+  overflow:hidden;
+
+  transform:translateZ(0);
+
+  contain:layout paint style;
+}
+
+/* =========================
+   GLOW BORDER
+========================= */
+
+.login-box::before{
+  content:"";
+
+  position:absolute;
+  inset:-1px;
+
+  border-radius:inherit;
+
+  padding:1px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255,46,166,0.24),
+      rgba(124,58,237,0.22),
+      rgba(34,211,238,0.20)
+    );
+
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+
+  -webkit-mask-composite:xor;
+          mask-composite:exclude;
+
+  pointer-events:none;
+}
+
+/* =========================
+   TITLES
+========================= */
+
+.login-box h1{
+  text-align:center;
+
+  font-size:2rem;
+  font-weight:900;
+
+  background:
+    linear-gradient(
+      135deg,
+      #ffffff,
+      #22d3ee,
+      #ff2ea6
+    );
+
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+
+  text-rendering:optimizeSpeed;
+}
+
+.login-box h2{
+  text-align:center;
+
+  color:white;
+
+  font-size:1.02rem;
+  font-weight:700;
+}
+
+/* =========================
+   INPUTS
+========================= */
+
+.login-box input{
+  width:100%;
+
+  border:none;
+  outline:none;
+
+  padding:15px 16px;
+
+  border-radius:16px;
+
+  background:
+    rgba(255,255,255,0.07);
+
+  color:white;
+
+  font-size:0.96rem;
+  font-weight:500;
+
+  border:
+    1px solid transparent;
+
+  transition:
+    border-color 0.12s ease,
+    background 0.12s ease;
+
+  transform:translateZ(0);
+}
+
+.login-box input::placeholder{
+  color:#9fb0d1;
+}
+
+.login-box input:focus{
+  border-color:
+    rgba(124,58,237,0.28);
+
+  background:
+    rgba(255,255,255,0.09);
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+.login-box button{
+  width:100%;
+
+  border:none;
+
+  padding:15px;
+
+  border-radius:16px;
+
+  cursor:pointer;
+
+  color:white;
+
+  font-size:0.96rem;
+  font-weight:800;
+
+  background:
+    linear-gradient(
+      135deg,
+      #ff2ea6,
+      #7c3aed,
+      #22d3ee
+    );
+
+  box-shadow:
+    0 3px 10px rgba(124,58,237,0.18);
+
+  transition:
+    transform 0.12s ease,
+    opacity 0.12s ease;
+}
+
+.login-box button:hover{
+  transform:translateY(-1px);
+}
+
+.login-box button:active{
+  opacity:0.82;
+
+  transform:scale(0.98);
+}
+
+/* =========================
+   SWITCH TEXT
+========================= */
+
+.switch-text{
+  text-align:center;
+
+  color:#22d3ee;
+
+  font-size:0.9rem;
+  font-weight:700;
+
+  cursor:pointer;
+
+  transition:
+    opacity 0.12s ease;
+}
+
+.switch-text:active{
+  opacity:0.8;
+}
+
+/* =========================
+   ERROR
+========================= */
+
+.error{
+  width:100%;
+
+  padding:13px;
+
+  border-radius:16px;
+
+  background:
+    rgba(255,70,70,0.10);
+
+  border:
+    1px solid rgba(255,70,70,0.16);
+
+  color:#ffb0b0;
+
+  text-align:center;
+
+  font-size:0.9rem;
+  line-height:1.45;
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width:768px){
+
+  .login-box{
+    padding:26px;
+
+    border-radius:24px;
+  }
+
+  .login-box h1{
+    font-size:1.85rem;
+  }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width:560px){
+
+  .login-page{
+    padding:14px;
+  }
+
+  .login-box{
+    padding:20px;
+
+    border-radius:22px;
+
+    gap:14px;
+  }
+
+  .login-box h1{
+    font-size:1.7rem;
+  }
+
+  .login-box h2{
+    font-size:0.96rem;
+  }
+
+  .login-box input{
+    padding:14px 15px;
+
+    border-radius:15px;
+  }
+
+  .login-box button{
+    padding:14px;
+
+    border-radius:15px;
+  }
+
+  .switch-text{
+    font-size:0.86rem;
+  }
+}
+
+/* =========================
+   TOUCH DEVICE OPTIMIZATION
+========================= */
+
+@media (hover:none){
+
+  .login-box button:hover{
+    transform:none;
+  }
+}

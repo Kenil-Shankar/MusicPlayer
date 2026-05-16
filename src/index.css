@@ -1,0 +1,59 @@
+:root {
+  --bg: #121212;
+  --card-bg: #181818;
+
+  --text: #ffffff;
+  --text-secondary: #b3b3b3;
+
+  --accent: #1db954;
+  --accent-soft: #1ed760;
+
+  --border: rgba(255,255,255,0.08);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Fade animation */
+.app-fade-in {
+  animation: fadeInApp 0.8s ease;
+}
+
+@keyframes fadeInApp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,412 @@
+.search-bar-wrapper{
+  width:min(100%,900px);
+
+  margin:0 auto 22px;
+
+  position:relative;
+
+  z-index:1000;
+
+  contain:layout;
+}
+
+/* =========================================================
+   SEARCH BAR
+========================================================= */
+
+.search-bar{
+  width:100%;
+
+  display:flex;
+  align-items:center;
+
+  gap:10px;
+
+  padding:10px;
+
+  border-radius:24px;
+
+  background:
+    rgba(255,255,255,0.05);
+
+  backdrop-filter:blur(4px);
+  -webkit-backdrop-filter:blur(4px);
+
+  border:
+    1px solid rgba(255,255,255,0.05);
+
+  box-shadow:
+    0 2px 8px rgba(0,0,0,0.12);
+
+  transition:
+    border-color 0.12s ease,
+    background 0.12s ease;
+
+  transform:translateZ(0);
+}
+
+.search-bar:focus-within{
+  border-color:
+    rgba(124,58,237,0.24);
+
+  background:
+    rgba(255,255,255,0.06);
+}
+
+/* =========================================================
+   INPUT
+========================================================= */
+
+.search-bar input{
+  flex:1;
+
+  min-width:0;
+
+  border:none;
+  outline:none;
+
+  background:transparent;
+
+  color:white;
+
+  padding:13px 16px;
+
+  font-size:0.96rem;
+  font-weight:600;
+
+  text-rendering:optimizeSpeed;
+}
+
+.search-bar input::placeholder{
+  color:#9fb0d1;
+}
+
+/* =========================================================
+   BUTTON
+========================================================= */
+
+.search-bar button{
+  border:none;
+
+  min-width:100px;
+
+  padding:13px 20px;
+
+  border-radius:16px;
+
+  cursor:pointer;
+
+  color:white;
+
+  font-size:0.88rem;
+  font-weight:800;
+
+  background:
+    linear-gradient(
+      135deg,
+      #ff2ea6,
+      #7c3aed,
+      #22d3ee
+    );
+
+  box-shadow:
+    0 3px 10px rgba(124,58,237,0.18);
+
+  transition:
+    transform 0.12s ease,
+    opacity 0.12s ease;
+}
+
+.search-bar button:hover{
+  transform:translateY(-1px);
+}
+
+.search-bar button:active{
+  opacity:0.82;
+
+  transform:scale(0.98);
+}
+
+/* =========================================================
+   DROPDOWN
+========================================================= */
+
+.search-history-dropdown{
+  position:absolute;
+
+  top:calc(100% + 8px);
+  left:0;
+  right:0;
+
+  overflow:hidden;
+
+  border-radius:18px;
+
+  background:
+    rgba(10,15,35,0.96);
+
+  backdrop-filter:blur(5px);
+  -webkit-backdrop-filter:blur(5px);
+
+  border:
+    1px solid rgba(255,255,255,0.05);
+
+  box-shadow:
+    0 4px 14px rgba(0,0,0,0.16);
+
+  z-index:2000;
+
+  transform:translateZ(0);
+
+  will-change:transform;
+}
+
+/* =========================================================
+   HISTORY ITEM
+========================================================= */
+
+.history-item{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  gap:10px;
+
+  padding:12px 14px;
+
+  border-bottom:
+    1px solid rgba(255,255,255,0.04);
+}
+
+.history-item:last-child{
+  border-bottom:none;
+}
+
+/* =========================================================
+   LEFT
+========================================================= */
+
+.history-text{
+  flex:1;
+
+  min-width:0;
+
+  display:flex;
+  align-items:center;
+
+  gap:10px;
+
+  cursor:pointer;
+}
+
+.history-icon{
+  color:#22d3ee;
+
+  font-size:0.92rem;
+
+  flex-shrink:0;
+}
+
+.history-query{
+  color:white;
+
+  font-size:0.9rem;
+  font-weight:600;
+
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+/* =========================================================
+   DELETE BTN
+========================================================= */
+
+.history-delete-btn{
+  border:none;
+
+  width:32px;
+  height:32px;
+
+  border-radius:10px;
+
+  cursor:pointer;
+
+  background:
+    rgba(255,255,255,0.05);
+
+  color:#ff7aa8;
+
+  transition:
+    background 0.12s ease,
+    opacity 0.12s ease,
+    transform 0.12s ease;
+}
+
+.history-delete-btn:hover{
+  background:
+    rgba(255,70,120,0.14);
+
+  transform:scale(1.02);
+}
+
+.history-delete-btn:active{
+  opacity:0.82;
+
+  transform:scale(0.96);
+}
+
+/* =========================================================
+   CLEAR
+========================================================= */
+
+.history-clear{
+  padding:8px;
+}
+
+.clear-all-btn{
+  width:100%;
+
+  border:none;
+
+  padding:13px;
+
+  border-radius:16px;
+
+  cursor:pointer;
+
+  color:white;
+
+  font-size:0.88rem;
+  font-weight:800;
+
+  background:
+    linear-gradient(
+      135deg,
+      #ff2ea6,
+      #7c3aed
+    );
+
+  box-shadow:
+    0 3px 10px rgba(124,58,237,0.18);
+
+  transition:
+    transform 0.12s ease,
+    opacity 0.12s ease;
+}
+
+.clear-all-btn:hover{
+  transform:translateY(-1px);
+}
+
+.clear-all-btn:active{
+  opacity:0.82;
+
+  transform:scale(0.98);
+}
+
+/* =========================================================
+   LOADER
+========================================================= */
+
+.search-loading-spinner{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  margin:30px 0;
+}
+
+.spinner{
+  width:36px;
+  height:36px;
+
+  border-radius:50%;
+
+  border:
+    3px solid rgba(255,255,255,0.08);
+
+  border-top:
+    3px solid #22d3ee;
+
+  animation:spin 0.7s linear infinite;
+
+  will-change:transform;
+}
+
+@keyframes spin{
+  from{
+    transform:rotate(0deg);
+  }
+
+  to{
+    transform:rotate(360deg);
+  }
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width:768px){
+
+  .search-bar{
+    padding:9px;
+  }
+
+  .search-bar input{
+    padding:12px 14px;
+  }
+
+  .search-bar button{
+    min-width:90px;
+
+    padding:12px 16px;
+  }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width:560px){
+
+  .search-bar{
+    flex-direction:column;
+
+    align-items:stretch;
+
+    gap:8px;
+
+    border-radius:20px;
+  }
+
+  .search-bar button{
+    width:100%;
+  }
+
+  .search-history-dropdown{
+    border-radius:16px;
+  }
+
+  .history-item{
+    padding:11px 13px;
+  }
+
+  .history-query{
+    font-size:0.86rem;
+  }
+}
+
+/* =========================================================
+   TOUCH DEVICE OPTIMIZATION
+========================================================= */
+
+@media (hover:none){
+
+  .search-bar button:hover,
+  .history-delete-btn:hover,
+  .clear-all-btn:hover{
+    transform:none;
+  }
+}
